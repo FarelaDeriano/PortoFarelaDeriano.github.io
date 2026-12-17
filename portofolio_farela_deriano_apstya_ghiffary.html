@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farela Deriano Apstya Ghiffary — Videographer &amp; Photographer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Space Grotesk & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0c0c0e',
+            surface: '#16161a',
+            surfaceLight: '#1e1e24',
+            borderSubtle: '#26262e',
+            amberGold: '#e5a93c',
+            amberHover: '#f0bc5e',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0c0c0e;
+      color: #f4f4f5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Efek glow halus ala sinematik */
+    .cinema-glow {
+      background: radial-gradient(circle at 75% 25%, rgba(229, 169, 60, 0.12) 0%, rgba(12, 12, 14, 0) 55%),
+                  radial-gradient(circle at 20% 80%, rgba(229, 169, 60, 0.06) 0%, rgba(12, 12, 14, 0) 50%);
+    }
+
+    /* Efek glow halus ala sinematik */
+    .cinema-glow {
+      background: radial-gradient(circle at 75% 25%, rgba(229, 169, 60, 0.12) 0%, rgba(13, 13, 13, 0) 55%),
+                  radial-gradient(circle at 20% 80%, rgba(229, 169, 60, 0.06) 0%, rgba(13, 13, 13, 0) 50%);
+    }
+
+    /* Transisi kartu proyek */
+    .project-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(229, 169, 60, 0.45);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Animasi fade-in untuk filter */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Scrollbar gelap */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0c0c0e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #26262e;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #e5a93c;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-zinc-100 antialiased selection:bg-amberGold selection:text-obsidian">
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 w-full bg-obsidian/85 backdrop-blur-md border-b border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#hero" class="font-display font-bold text-base sm:text-lg tracking-tight text-white flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-amberGold"></span>
+        <span>FARELA <span class="text-amberGold">DERIANO</span></span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+        <a href="#tentang" class="hover:text-white transition-colors">Tentang</a>
+        <a href="#karya" class="hover:text-white transition-colors">Karya</a>
+        <a href="#keahlian" class="hover:text-white transition-colors">Keahlian</a>
+        <a href="#kontak" class="hover:text-white transition-colors">Kontak</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" aria-label="Buka menu navigasi" class="md:hidden p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-surfaceLight transition-colors">
+        <i class="fa-solid fa-bars text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <nav id="mobileMenu" class="hidden md:hidden border-t border-zinc-800/80 bg-surface px-5 py-4 space-y-3 text-sm font-medium text-zinc-300">
+      <a href="#tentang" class="block py-2 hover:text-amberGold transition-colors">Tentang</a>
+      <a href="#karya" class="block py-2 hover:text-amberGold transition-colors">Karya</a>
+      <a href="#keahlian" class="block py-2 hover:text-amberGold transition-colors">Keahlian</a>
+      <a href="#kontak" class="block py-2 hover:text-amberGold transition-colors">Kontak</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-[88vh] flex items-center cinema-glow border-b border-zinc-800/70 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 w-full">
+        <div class="max-w-4xl">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surfaceLight border border-zinc-800 text-xs font-medium tracking-wider uppercase text-amberGold mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-amberGold animate-pulse"></span>
+            Portofolio 2026
+          </div>
+
+          <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-[1.06] mb-5">
+            FARELA DERIANO<br class="hidden sm:block" /> APSTYA GHIFFARY
+          </h1>
+
+          <p class="font-display text-lg sm:text-2xl text-zinc-300 font-medium mb-4">
+            Videographer <span class="text-amberGold mx-1">•</span> Photographer <span class="text-amberGold mx-1">•</span> Camera Person
+          </p>
+
+          <p class="text-sm sm:text-base text-zinc-400 flex flex-wrap items-center gap-x-3 gap-y-1 mb-10">
+            <span><i class="fa-solid fa-graduation-cap text-amberGold/80 mr-1.5"></i>D4 Manajemen Teknik Studio Produksi</span>
+            <span class="text-zinc-600 hidden sm:inline">|</span>
+            <span>STMM 'MMTC' Yogyakarta</span>
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#karya" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-amberGold text-obsidian font-semibold text-sm hover:bg-amberHover transition-all shadow-lg shadow-amberGold/10">
+              <i class="fa-solid fa-clapperboard"></i>
+              Lihat Karya
+            </a>
+            <a href="#kontak" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-surfaceLight text-white font-semibold text-sm border border-zinc-700/80 hover:border-amberGold/60 hover:text-amberGold transition-all">
+              <i class="fa-regular fa-paper-plane"></i>
+              Hubungi Saya
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle decorative camera frame corner marks -->
+      <div class="pointer-events-none hidden lg:block absolute bottom-10 right-10 text-zinc-700/70 font-mono text-xs tracking-widest uppercase text-right">
+        <div>REC ● 24 FPS</div>
+        <div>16:9 • 1080P • 48KHZ</div>
+      </div>
+    </section>
+
+    <!-- Tentang Saya, Pendidikan & Pengalaman -->
+    <section id="tentang" class="py-20 sm:py-28 border-b border-zinc-800/70">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Profil -->
+          <div class="lg:col-span-5">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amberGold mb-3">Tentang Saya</p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight mb-6">
+              Merangkai Visual yang Bercerita &amp; Presisi Teknis
+            </h2>
+            <p class="text-zinc-400 leading-relaxed text-base mb-5">
+              Mahasiswa tingkat akhir <strong class="text-zinc-200 font-medium">D4 Manajemen Teknik Studio Produksi (MATEKSTOSI)</strong> di Sekolah Tinggi Multi Media Yogyakarta asal Pacitan. Berpengalaman sebagai <strong class="text-zinc-200 font-medium">Director of Photography</strong>, <strong class="text-zinc-200 font-medium">Camera Person</strong>, fotografer lepas, operator siaran langsung (<strong class="text-zinc-200 font-medium">live stream</strong>), serta peserta <strong class="text-zinc-200 font-medium">magang MBKM di TVRI Jawa Timur</strong> pada divisi Teknik Broadcasting.
+            </p>
+            <p class="text-zinc-400 leading-relaxed text-base">
+              Terbiasa bekerja dalam tim produksi maupun secara mandiri dengan standar teknis penyiaran dan visual sinematik. Adaptif, komunikatif, dan berorientasi pada detail.
+            </p>
+          </div>
+
+          <!-- Timeline Pendidikan & Pengalaman -->
+          <div class="lg:col-span-7">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amberGold mb-3">Pendidikan &amp; Pengalaman</p>
+            <h3 class="font-display font-semibold text-xl sm:text-2xl text-white mb-6">Perjalanan Akademik &amp; Organisasi</h3>
+
+            <div class="relative pl-6 border-l border-borderSubtle space-y-6">
+              <!-- Internship TVRI Jawa Timur (MBKM) -->
+              <div class="relative bg-surface border border-amberGold/35 rounded-2xl p-5 sm:p-6 hover:border-amberGold/60 transition-colors">
+                <span class="w-3 h-3 rounded-full bg-amberGold ring-4 ring-obsidian absolute -left-[31px] top-7"></span>
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1.5">
+                  <h4 class="font-display font-semibold text-white text-base sm:text-lg">Internship — Teknik Broadcasting (Program MBKM)</h4>
+                  <span class="text-xs font-medium text-amberGold bg-amberGold/10 border border-amberGold/25 px-2.5 py-1 rounded-full w-fit">Januari – Juni 2026</span>
+                </div>
+                <p class="text-sm font-medium text-zinc-300 mb-2">TVRI Jawa Timur</p>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                  Terlibat langsung dalam operasional teknis penyiaran televisi publik, produksi studio, dan manajemen perangkat siaran.
+                </p>
+              </div>
+
+              <!-- Pendidikan -->
+              <div class="relative bg-surface border border-borderSubtle rounded-2xl p-5 sm:p-6 hover:border-zinc-700 transition-colors">
+                <span class="w-3 h-3 rounded-full bg-zinc-500 ring-4 ring-obsidian absolute -left-[31px] top-7"></span>
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1">
+                  <h4 class="font-display font-semibold text-white text-base sm:text-lg">D4 Manajemen Teknik Studio Produksi (MATEKSTOSI)</h4>
+                  <span class="text-xs font-medium text-zinc-300 bg-surfaceLight border border-borderSubtle px-2.5 py-1 rounded-full w-fit">2023 – Sekarang</span>
+                </div>
+                <p class="text-sm text-zinc-400">Sekolah Tinggi Multi Media (STMM "MMTC") Yogyakarta</p>
+              </div>
+
+              <!-- Seventeen_Image -->
+              <div class="relative bg-surface border border-borderSubtle rounded-2xl p-5 sm:p-6 hover:border-zinc-700 transition-colors">
+                <span class="w-3 h-3 rounded-full bg-zinc-500 ring-4 ring-obsidian absolute -left-[31px] top-7"></span>
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1">
+                  <h4 class="font-display font-semibold text-white text-base sm:text-lg">Freelance Photographer</h4>
+                  <span class="text-xs font-medium text-zinc-300 bg-surfaceLight border border-borderSubtle px-2.5 py-1 rounded-full w-fit">Freelance</span>
+                </div>
+                <p class="text-sm text-zinc-400">Seventeen_Image</p>
+              </div>
+
+              <!-- BEM STMM Yogyakarta -->
+              <div class="relative bg-surface border border-borderSubtle rounded-2xl p-5 sm:p-6 hover:border-zinc-700 transition-colors">
+                <span class="w-3 h-3 rounded-full bg-zinc-500 ring-4 ring-obsidian absolute -left-[31px] top-7"></span>
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1">
+                  <h4 class="font-display font-semibold text-white text-base sm:text-lg">Staff Ahli Kementerian KOMINFO</h4>
+                  <span class="text-xs font-medium text-zinc-300 bg-surfaceLight border border-borderSubtle px-2.5 py-1 rounded-full w-fit">2025 – 2026</span>
+                </div>
+                <p class="text-sm text-zinc-400">BEM STMM Yogyakarta</p>
+              </div>
+
+              <!-- MMTC Radio -->
+              <div class="relative bg-surface border border-borderSubtle rounded-2xl p-5 sm:p-6 hover:border-zinc-700 transition-colors">
+                <span class="w-3 h-3 rounded-full bg-zinc-500 ring-4 ring-obsidian absolute -left-[31px] top-7"></span>
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1">
+                  <h4 class="font-display font-semibold text-white text-base sm:text-lg">Divisi Teknik (2 Periode)</h4>
+                  <span class="text-xs font-medium text-zinc-300 bg-surfaceLight border border-borderSubtle px-2.5 py-1 rounded-full w-fit">2024 – 2026</span>
+                </div>
+                <p class="text-sm text-zinc-400">MMTC Radio</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Karya (Interactive Filterable Grid) -->
+    <section id="karya" class="py-20 sm:py-28 border-b border-zinc-800/70 bg-surface/40">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amberGold mb-3">Portofolio Terpilih</p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">Karya &amp; Produksi</h2>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div id="filterButtons" class="flex flex-wrap gap-2">
+            <button data-filter="Semua" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-amberGold text-obsidian">
+              Semua
+            </button>
+            <button data-filter="Sinematografi & Video" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-surfaceLight text-zinc-300 border border-zinc-800 hover:border-amberGold/50 hover:text-white">
+              Sinematografi &amp; Video
+            </button>
+            <button data-filter="Fotografi & Digital" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-surfaceLight text-zinc-300 border border-zinc-800 hover:border-amberGold/50 hover:text-white">
+              Fotografi &amp; Digital
+            </button>
+            <button data-filter="Broadcast & Live Stream" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-surfaceLight text-zinc-300 border border-zinc-800 hover:border-amberGold/50 hover:text-white">
+              Broadcast &amp; Live Stream
+            </button>
+            <button data-filter="Website" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-surfaceLight text-zinc-300 border border-zinc-800 hover:border-amberGold/50 hover:text-white">
+              Website
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Keahlian & Perangkat (3 Kartu Bersih) -->
+    <section id="keahlian" class="py-20 sm:py-28 border-b border-zinc-800/70">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mb-12">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amberGold mb-3">Kompetensi</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">Keahlian &amp; Perangkat</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Hard Skills -->
+          <div class="bg-surface border border-zinc-800/90 rounded-2xl p-6 sm:p-7 hover:border-amberGold/40 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-amberGold/10 border border-amberGold/20 text-amberGold flex items-center justify-center mb-5">
+              <i class="fa-solid fa-film text-lg"></i>
+            </div>
+            <h3 class="font-display font-semibold text-xl text-white mb-4">Hard Skills</h3>
+            <ul class="space-y-2.5 text-sm text-zinc-400">
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-amberGold mt-1 text-xs"></i><span>Fotografi (Potret, Konseptual, Analog, Event)</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-amberGold mt-1 text-xs"></i><span>Sinematografi &amp; Camera Operation</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-amberGold mt-1 text-xs"></i><span>Live Streaming &amp; Technical Directing</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-amberGold mt-1 text-xs"></i><span>Video Editing</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-amberGold mt-1 text-xs"></i><span>Tata Suara (Chief Audio)</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-amberGold mt-1 text-xs"></i><span>Web Design &amp; UI/UX (WordPress)</span></li>
+            </ul>
+          </div>
+
+          <!-- Soft Skills -->
+          <div class="bg-surface border border-zinc-800/90 rounded-2xl p-6 sm:p-7 hover:border-amberGold/40 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-amberGold/10 border border-amberGold/20 text-amberGold flex items-center justify-center mb-5">
+              <i class="fa-solid fa-users text-lg"></i>
+            </div>
+            <h3 class="font-display font-semibold text-xl text-white mb-4">Soft Skills</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-surfaceLight border border-zinc-700/80 text-zinc-200 text-sm">Kerja Sama Tim</span>
+              <span class="px-3 py-1.5 rounded-lg bg-surfaceLight border border-zinc-700/80 text-zinc-200 text-sm">Kepemimpinan</span>
+              <span class="px-3 py-1.5 rounded-lg bg-surfaceLight border border-zinc-700/80 text-zinc-200 text-sm">Manajemen Waktu</span>
+              <span class="px-3 py-1.5 rounded-lg bg-surfaceLight border border-zinc-700/80 text-zinc-200 text-sm">Pemecahan Masalah</span>
+              <span class="px-3 py-1.5 rounded-lg bg-surfaceLight border border-zinc-700/80 text-zinc-200 text-sm">Komunikasi</span>
+              <span class="px-3 py-1.5 rounded-lg bg-surfaceLight border border-zinc-700/80 text-zinc-200 text-sm">Kemampuan Beradaptasi</span>
+            </div>
+          </div>
+
+          <!-- Perangkat & Software -->
+          <div class="bg-surface border border-zinc-800/90 rounded-2xl p-6 sm:p-7 hover:border-amberGold/40 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-amberGold/10 border border-amberGold/20 text-amberGold flex items-center justify-center mb-5">
+              <i class="fa-solid fa-camera text-lg"></i>
+            </div>
+            <h3 class="font-display font-semibold text-xl text-white mb-4">Perangkat &amp; Software</h3>
+            <div class="space-y-4">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-2">Kamera &amp; Lensa</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-zinc-800 text-zinc-200 text-xs">Sony A7II</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-zinc-800 text-zinc-200 text-xs">Sony A7c II</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-zinc-800 text-zinc-200 text-xs">Yashica FX3 Super 2000</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-zinc-800 text-zinc-200 text-xs">Sony FE 24-70mm f/2.8 GM</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-zinc-800 text-zinc-200 text-xs">Sony G Master 35mm f/1.4</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-zinc-800 text-zinc-200 text-xs">Sony FE 50mm f/1.8</span>
+                </div>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-2">Software</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-zinc-800 text-zinc-200 text-xs">Adobe Premiere Pro</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-zinc-800 text-zinc-200 text-xs">Lightroom</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-zinc-800 text-zinc-200 text-xs">After Effects</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-zinc-800 text-zinc-200 text-xs">Illustrator</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-zinc-800 text-zinc-200 text-xs">CapCut</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-zinc-800 text-zinc-200 text-xs">Canva</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-zinc-800 text-zinc-200 text-xs">vMix</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-zinc-800 text-zinc-200 text-xs">WordPress</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Kontak -->
+    <section id="kontak" class="py-20 sm:py-28 bg-surface/50">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-12">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amberGold mb-3">Kontak</p>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight mb-4">
+            Mari Berkolaborasi
+          </h2>
+          <p class="text-zinc-400 text-base sm:text-lg">
+            Terbuka untuk kesempatan kerja penuh waktu, magang, maupun proyek kolaborasi fotografi, videografi, dan siaran langsung.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto">
+          <!-- Email + Salin Cepat -->
+          <div class="bg-surface border border-zinc-800 rounded-2xl p-6 text-center flex flex-col items-center justify-between hover:border-amberGold/50 transition-colors">
+            <div>
+              <div class="w-11 h-11 rounded-full bg-amberGold/10 text-amberGold flex items-center justify-center mx-auto mb-3">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <p class="text-xs text-zinc-500 uppercase tracking-wider mb-1">Email</p>
+              <a href="mailto:deriano149@gmail.com" class="text-sm font-medium text-white hover:text-amberGold transition-colors break-all">
+                deriano149@gmail.com
+              </a>
+            </div>
+            <button id="copyEmailBtn" type="button" class="mt-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surfaceLight border border-zinc-700 text-xs font-medium text-zinc-200 hover:border-amberGold hover:text-amberGold transition-colors">
+              <i class="fa-regular fa-copy"></i>
+              <span>Salin Email</span>
+            </button>
+          </div>
+
+          <!-- WhatsApp -->
+          <a href="https://wa.me/6282139556763" target="_blank" rel="noopener noreferrer" class="bg-surface border border-zinc-800 rounded-2xl p-6 text-center flex flex-col items-center justify-center hover:border-amberGold/50 transition-colors group">
+            <div class="w-11 h-11 rounded-full bg-amberGold/10 text-amberGold flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+            </div>
+            <p class="text-xs text-zinc-500 uppercase tracking-wider mb-1">WhatsApp</p>
+            <span class="text-sm font-medium text-white group-hover:text-amberGold transition-colors">082139556763</span>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/frlaapstya?igsh=MWxnazRncDZxbHh0ZA==" target="_blank" rel="noopener noreferrer" class="bg-surface border border-borderSubtle rounded-2xl p-6 text-center flex flex-col items-center justify-center hover:border-amberGold/50 transition-colors group">
+            <div class="w-11 h-11 rounded-full bg-amberGold/10 text-amberGold flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+              <i class="fa-brands fa-instagram text-lg"></i>
+            </div>
+            <p class="text-xs text-zinc-500 uppercase tracking-wider mb-1">Instagram</p>
+            <span class="text-sm font-medium text-white group-hover:text-amberGold transition-colors">@frlaapstya</span>
+          </a>
+
+          <!-- Domisili -->
+          <div class="bg-surface border border-zinc-800 rounded-2xl p-6 text-center flex flex-col items-center justify-center">
+            <div class="w-11 h-11 rounded-full bg-amberGold/10 text-amberGold flex items-center justify-center mx-auto mb-3">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <p class="text-xs text-zinc-500 uppercase tracking-wider mb-1">Domisili</p>
+            <span class="text-sm font-medium text-white">Yogyakarta / Pacitan, Indonesia</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-obsidian border-t border-zinc-800/80 py-8">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <p>© 2026 Farela Deriano Apstya Ghiffary. Hak cipta dilindungi.</p>
+      <p>Videographer • Photographer • Camera Person</p>
+    </div>
+  </footer>
+
+  <!-- Modal / Lightbox Detail Proyek -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-surface border border-zinc-700/80 rounded-2xl shadow-2xl animate-fade-up">
+      <!-- Close Button -->
+      <button id="closeModalBtn" aria-label="Tutup detail proyek" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-obsidian/80 border border-zinc-700 text-zinc-300 hover:text-white hover:border-amberGold transition-colors flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Modal Image -->
+      <div class="aspect-video w-full bg-obsidian overflow-hidden rounded-t-2xl border-b border-zinc-800">
+        <img id="modalImage" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span id="modalCategory" class="px-2.5 py-1 rounded-full text-xs font-medium bg-amberGold/15 text-amberGold border border-amberGold/30"></span>
+          <span id="modalRole" class="px-2.5 py-1 rounded-full text-xs font-medium bg-surfaceLight text-zinc-300 border border-zinc-700"></span>
+          <span id="modalMeta" class="hidden px-2.5 py-1 rounded-full text-xs font-medium bg-obsidian text-zinc-400 border border-zinc-800"></span>
+        </div>
+
+        <h3 id="modalTitle" class="font-display font-bold text-2xl text-white mb-4"></h3>
+        <p id="modalDesc" class="text-zinc-300 text-sm sm:text-base leading-relaxed mb-6"></p>
+
+        <div id="modalTechWrap" class="hidden mb-6 p-4 rounded-xl bg-obsidian border border-zinc-800">
+          <p class="text-xs font-semibold uppercase tracking-wider text-amberGold mb-1">Catatan Teknis / EXIF</p>
+          <p id="modalTech" class="text-xs sm:text-sm text-zinc-300"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amberGold text-obsidian font-semibold text-sm hover:bg-amberHover transition-colors">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            Lihat Proyek Asli
+          </a>
+          <button id="closeModalSecondary" type="button" class="px-5 py-2.5 rounded-xl bg-surfaceLight text-zinc-200 border border-zinc-700 text-sm font-medium hover:border-zinc-500 transition-colors">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi Salin Email -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-surfaceLight border border-amberGold/50 text-white text-sm shadow-xl">
+    <i class="fa-solid fa-circle-check text-amberGold"></i>
+    <span>Email <strong>deriano149@gmail.com</strong> berhasil disalin!</span>
+  </div>
+
+  <script>
+    /* =========================================================================
+       PANDUAN EDIT DATA PROYEK:
+       - Ganti nilai properti `image` dengan nama file foto asli (misal: "gema-bara.jpg"
+         jika ditaruh di satu folder yang sama dengan index.html) atau URL gambar online.
+       - Ganti atau isi properti `link` dengan tautan YouTube / Google Drive proyek Anda.
+       - Jika `link` dibiarkan kosong (""), tombol "Lihat Proyek Asli" tidak akan tampil.
+       ========================================================================= */
+    const projects = [
+      // 1. Internship TVRI Jawa Timur
+      {
+        id: 1,
+        category: "Broadcast & Live Stream",
+        title: "Internship TVRI Jawa Timur (Program MBKM)",
+        role: "Teknik Broadcasting",
+        meta: "Januari – Juni 2026",
+        description: "Menjalankan praktik kerja industri pada divisi Teknik Broadcasting TVRI Jawa Timur melalui program MBKM, terlibat langsung dalam operasional produksi dan penyiaran studio.",
+        tech: "Teknik Broadcasting • Operasional Studio TVRI Jawa Timur",
+        image: "Intern TVRI.jpg",
+        link: ""
+      },
+      // 2. Laxsa Corp
+      {
+        id: 2,
+        category: "Broadcast & Live Stream",
+        title: "Gelar Karya Simulasi MMTC — Laxsa Corp",
+        role: "Operator Chargen (Master Control Room)",
+        meta: "MCR • Simulasi Angkatan 23",
+        description: "Bertugas sebagai operator Character Generator (Chargen) di Master Control Room (MCR) dalam produksi gelar karya simulasi MMTC di bawah naungan Laxsa Corp.",
+        tech: "Character Generator (Chargen) • Master Control Room",
+        image: "Laxsa Corp.jpg",
+        link: ""
+      },
+      // 3. Siaran Kaleidoskop 2026
+      {
+        id: 3,
+        category: "Broadcast & Live Stream",
+        title: "Siaran Kaleidoskop 2026 — MMTC Radio",
+        role: "Kameraman",
+        meta: "MMTC Radio, 2026",
+        description: "Bertanggung jawab atas pengambilan gambar dan komposisi visual sebagai kameraman selama siaran langsung Kaleidoskop 2026 MMTC Radio.",
+        tech: "Operasional Kamera • Siaran Langsung",
+        image: "Kaleidoskop 2026.jpg",
+        link: ""
+      },
+
+      // --- KATEGORI: SINEMATOGRAFI & VIDEO ---
+      {
+        id: 4,
+        category: "Sinematografi & Video",
+        title: 'Program Feature HUMANARA — Eps. "Asa di Ujung Pacitan"',
+        role: "Penata Kamera (Camera Person)",
+        meta: "",
+        description: "Memproduksi visual feature human interest yang mengangkat kisah Luhanik Saptorini dengan Sony FE 24-70mm f/2.8 GM dan teknik developing shot (16:9, 1080p, 24 fps, audio 48 kHz).",
+        tech: "Sony FE 24-70mm f/2.8 GM • 16:9 • 1080p • 24 fps • Audio 48 kHz",
+        image: "https://images.unsplash.com/photo-1518135714426-c18f5ffb6f4d?auto=format&fit=crop&w=1000&q=80",
+        link: ""
+      },
+      {
+        id: 5,
+        category: "Sinematografi & Video",
+        title: "Project Inaugurasi — REWIND MMTC",
+        role: "Director of Photography (DoP)",
+        meta: "",
+        description: "Merancang konsep visual, tata cahaya, dan bahasa kamera untuk proyek inaugurasi kampus REWIND MMTC.",
+        tech: "Konsep Visual • Tata Cahaya • Bahasa Kamera",
+        image: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1000&q=80",
+        link: ""
+      },
+      {
+        id: 6,
+        category: "Sinematografi & Video",
+        title: 'Praktek Gabungan FTV — "Over Me"',
+        role: "Director of Photography (DoP)",
+        meta: "",
+        description: "Mengatur estetika visual, framing, dan pergerakan kamera untuk drama keluarga yang mengangkat tema pengorbanan dan kasih sayang.",
+        tech: "FTV Drama Keluarga • Framing & Pergerakan Kamera",
+        image: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1000&q=80",
+        link: "https://drive.google.com/file/d/1Pmbd_qE_JyrOCgxhef1byZ21v_1N5psX/view?usp=sharing"
+      },
+      {
+        id: 7,
+        category: "Sinematografi & Video",
+        title: 'Variety Show Skynet TV — "Ragetaurant"',
+        role: "Camera Person",
+        meta: "",
+        description: "Pengambilan gambar multi-segmen dalam produksi variety show studio yang dinamis secara real-time.",
+        tech: "Produksi Studio • Multi-Segmen Variety Show",
+        image: "Ragetaurant.jpg",
+        link: "https://www.youtube.com/live/I6RyRMgusOA?si=MKby91gVXwfQY5L7"
+      },
+
+      // --- KATEGORI: FOTOGRAFI & DIGITAL ---
+      {
+        id: 8,
+        category: "Fotografi & Digital",
+        title: "Gema Bara dalam Sunyi",
+        role: "Fotografer & Editor",
+        meta: "Malioboro, 2026",
+        description: "Merekam eskalasi friksi ruang publik pada malam hari dengan pendekatan low-key dan siluet. Kobaran api serta kepulan asap melambangkan gejolak emosi sosial, sementara siluet petugas menjadi simbol batas kontrol di tengah ketegangan.",
+        tech: "Sony A7c II • Sony G Master 35mm f/1.4 • f/2.8 • 1/150s • ISO 3200 • Low-key Lighting, Silhouette",
+        image: "GEMA BARA DALAM SUNYI.jpg.jpg",
+        link: ""
+      },
+      {
+        id: 9,
+        category: "Fotografi & Digital",
+        title: "Where Guidance Unfolds",
+        role: "Fotografer",
+        meta: "Masjid STMM Yogyakarta, 2026",
+        description: "Visualisasi lembaran mushaf Al-Qur'an terbuka di atas rekal sebagai titik terang di tengah ruang masjid yang redup. Nuansa hitam-putih dengan tekstur grain film analog menegaskan suasana intim, hening, dan sakral.",
+        tech: "Yashica FX3 Super 2000 • Lensa 50mm • Kodak Eastman Double-X (B&W) ISO 250 • f/2.8 • 1/125s • Framing (Rule of Thirds)",
+        image: "WHERE GUIDANCE UNFOLDS.jpg",
+        link: ""
+      },
+      {
+        id: 10,
+        category: "Fotografi & Digital",
+        title: "Proyek Fotografi Konseptual — INTERNAL ECHOES",
+        role: "Fotografer & Editor",
+        meta: "",
+        description: "Mendokumentasikan realitas aksi demonstrasi dengan pendekatan fotografi konseptual, editing di Adobe Lightroom, dan cetak poster A3 (300 dpi, sRGB).",
+        tech: "Adobe Lightroom • Cetak Poster A3 • 300 dpi • sRGB",
+        image: "https://images.unsplash.com/photo-1591622180684-b96c52ef3908?auto=format&fit=crop&w=1000&q=80",
+        link: ""
+      },
+      {
+        id: 11,
+        category: "Fotografi & Digital",
+        title: "Portofolio Fotografi Potret Hitam-Putih",
+        role: "Fotografer",
+        meta: "",
+        description: "Eksplorasi black-and-white portraiture menggunakan Sony A7II dan lensa prime Sony FE 50mm f/1.8.",
+        tech: "Sony A7II • Sony FE 50mm f/1.8 • Monokrom",
+        image: "Hitam Putih.jpg",
+        link: ""
+      },
+      {
+        id: 12,
+        category: "Fotografi & Digital",
+        title: "Freelance Photography — Seventeen_Image",
+        role: "Fotografer Lepas",
+        meta: "",
+        description: "Menangani kebutuhan dokumentasi dan pemotretan klien secara profesional, pengarahan pose, lighting lokasi, hingga retouching akhir.",
+        tech: "Dokumentasi Klien • Lighting • Retouching",
+        image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=80",
+        link: ""
+      },
+
+      // --- KATEGORI: WEBSITE ---
+      {
+        id: 13,
+        category: "Website",
+        title: "SEWANYA / RTI Fashion Project (Yogyakarta)",
+        role: "Web Designer (WordPress & UI Design, bukan fotografi)",
+        meta: "Yogyakarta",
+        description: "Merancang tampilan antarmuka (UI), struktur halaman, dan pengembangan situs web berbasis WordPress (sewanya.id) beserta aset grafis pendukung.",
+        tech: "UI Design • WordPress • Katalog Inventaris Fashion",
+        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80",
+        link: ""
+      },
+
+      // --- KATEGORI: BROADCAST & LIVE STREAM ---
+      {
+        id: 14,
+        category: "Broadcast & Live Stream",
+        title: 'News Bulletin Radio Visual — "Land News" (Land Radio)',
+        role: "Technical Director",
+        meta: "Land Radio",
+        description: "Mengoordinasikan alur teknis siaran berita radio bergambar secara langsung.",
+        tech: "Siaran Langsung • Technical Directing • Land Radio",
+        image: "Land News.jpg",
+        link: "https://www.youtube.com/live/NQvQFoOK5XM?si=KlmTEnGOxv0ohN6P"
+      },
+      {
+        id: 15,
+        category: "Broadcast & Live Stream",
+        title: "Kaleidoskop & Reportase Akhir Tahun MMTC Radio 2024",
+        role: "Operator Live Stream",
+        meta: "MMTC Radio, 2024",
+        description: "Mengelola jalannya siaran langsung reportase akhir tahun dan stabilitas stream.",
+        tech: "Operasional Live Stream • Stabilitas Siaran",
+        image: "Kaleidoskop 2025.jpg",
+        link: "https://www.youtube.com/live/rbnmY02cPHQ?si=NG6T9dUUpGSmAMTl"
+      },
+      {
+        id: 16,
+        category: "Broadcast & Live Stream",
+        title: "Music Show #1 — Nona Sepatu Kaca (Live at Inspirasi Senja)",
+        role: "Stream Operator",
+        meta: "MMTC Radio",
+        description: "Menangani operasional live streaming vMix untuk acara musik spesial MMTC Radio.",
+        tech: "vMix • Live Streaming • Inspirasi Senja",
+        image: "Nona Sepatu Kaca.jpg",
+        link: "https://www.youtube.com/live/fKIi4tjAGvo?si=4A94uxXzVGzjEyFD"
+      },
+      {
+        id: 17,
+        category: "Broadcast & Live Stream",
+        title: "Music Show #2 — Skandal (Live at Karya Kita)",
+        role: "Technical Support",
+        meta: "MMTC Radio",
+        description: "Mendukung kesiapan perangkat teknis dan kelancaran siaran langsung konser musik.",
+        tech: "Technical Support • Live Concert Broadcast",
+        image: "skandal.jpg",
+        link: "https://www.youtube.com/live/NlT930j0d68?si=zaG2MqRe-XCBNs4p"
+      },
+      {
+        id: 18,
+        category: "Broadcast & Live Stream",
+        title: 'Variety Show Chillnet TV — "Ruang BK"',
+        role: "Chief Audio",
+        meta: "Chillnet TV",
+        description: "Memimpin divisi tata suara untuk menjamin kejernihan dan keseimbangan audio selama produksi.",
+        tech: "Tata Suara • Audio Mixing & Monitoring",
+        image: "Ruang BK.jpg",
+        link: "https://youtu.be/x9AHTrX6vwM?si=l-Q8ioHWNpXOs3lx"
+      }
+    ];
+
+    const projectsGrid = document.getElementById("projectsGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    // Render Kartu Proyek
+    function renderProjects(filter = "Semua") {
+      const filtered = filter === "Semua"
+        ? projects
+        : projects.filter(p => p.category === filter);
+
+      projectsGrid.innerHTML = filtered.map((project, index) => `
+        <article
+          onclick="openModal(${project.id})"
+          style="animation-delay: ${index * 35}ms"
+          class="project-card animate-fade-up cursor-pointer group bg-surface border border-zinc-800/90 rounded-2xl overflow-hidden flex flex-col"
+        >
+          <div class="relative aspect-video overflow-hidden bg-gradient-to-br from-zinc-900 via-surfaceLight to-obsidian border-b border-zinc-800/70">
+            <img
+              src="${project.image}"
+              alt="${project.title}"
+              loading="lazy"
+              onerror="this.style.opacity='0'"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-medium bg-obsidian/85 backdrop-blur-sm text-amberGold border border-zinc-700/80">
+              ${project.category}
+            </span>
+            ${project.link ? `
+              <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-obsidian/85 backdrop-blur-sm text-zinc-200 border border-zinc-700/80 flex items-center justify-center text-xs" title="Tersedia tautan proyek">
+                <i class="fa-solid fa-play"></i>
+              </span>
+            ` : ""}
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col">
+            <p class="text-xs font-medium text-amberGold mb-1.5">${project.role}${project.meta ? ` • <span class="text-zinc-400">${project.meta}</span>` : ""}</p>
+            <h3 class="font-display font-semibold text-base sm:text-lg text-white leading-snug mb-2 group-hover:text-amberGold transition-colors">
+              ${project.title}
+            </h3>
+            <p class="text-sm text-zinc-400 line-clamp-2 mb-4 flex-1">
+              ${project.description}
+            </p>
+            <div class="flex items-center justify-between text-xs font-medium text-zinc-300 pt-3 border-t border-zinc-800/70">
+              <span class="group-hover:text-white transition-colors">Lihat Detail</span>
+              <i class="fa-solid fa-arrow-right text-amberGold group-hover:translate-x-1 transition-transform"></i>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Filter Click Event
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => {
+          b.classList.remove("bg-amberGold", "text-obsidian", "active");
+          b.classList.add("bg-surfaceLight", "text-zinc-300", "border", "border-zinc-800");
+        });
+        btn.classList.remove("bg-surfaceLight", "text-zinc-300", "border", "border-zinc-800");
+        btn.classList.add("bg-amberGold", "text-obsidian", "active");
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Modal Elements
+    const modal = document.getElementById("projectModal");
+    const modalImage = document.getElementById("modalImage");
+    const modalCategory = document.getElementById("modalCategory");
+    const modalRole = document.getElementById("modalRole");
+    const modalMeta = document.getElementById("modalMeta");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalTechWrap = document.getElementById("modalTechWrap");
+    const modalTech = document.getElementById("modalTech");
+    const modalLink = document.getElementById("modalLink");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const closeModalSecondary = document.getElementById("closeModalSecondary");
+
+    function openModal(id) {
+      const project = projects.find(p => p.id === id);
+      if (!project) return;
+
+      modalImage.src = project.image;
+      modalImage.alt = project.title;
+      modalCategory.textContent = project.category;
+      modalRole.textContent = project.role;
+
+      if (project.meta) {
+        modalMeta.textContent = project.meta;
+        modalMeta.classList.remove("hidden");
+      } else {
+        modalMeta.classList.add("hidden");
+      }
+
+      modalTitle.textContent = project.title;
+      modalDesc.textContent = project.description;
+
+      if (project.tech) {
+        modalTech.textContent = project.tech;
+        modalTechWrap.classList.remove("hidden");
+      } else {
+        modalTechWrap.classList.add("hidden");
+      }
+
+      if (project.link) {
+        modalLink.href = project.link;
+        modalLink.classList.remove("hidden");
+      } else {
+        modalLink.classList.add("hidden");
+      }
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    closeModalBtn.addEventListener("click", closeModal);
+    closeModalSecondary.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.classList.contains("hidden")) closeModal();
+    });
+
+    // Salin Email Cepat
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    const toast = document.getElementById("toast");
+
+    copyEmailBtn.addEventListener("click", () => {
+      const email = "deriano149@gmail.com";
+      const tempInput = document.createElement("textarea");
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+
+      const originalHTML = copyEmailBtn.innerHTML;
+      copyEmailBtn.innerHTML = '<i class="fa-solid fa-check"></i><span>Tersalin!</span>';
+      copyEmailBtn.classList.add("border-amberGold", "text-amberGold");
+
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      setTimeout(() => {
+        copyEmailBtn.innerHTML = originalHTML;
+        copyEmailBtn.classList.remove("border-amberGold", "text-amberGold");
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2800);
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+    mobileMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    });
+
+    // Initial render
+    renderProjects();
+  </script>
+</body>
+</html>
